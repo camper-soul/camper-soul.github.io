@@ -1,4 +1,4 @@
-const V="camper-my8jbayp",F=["./","./robo/","./fight/","./app.bin","./robo.bin","./fight.bin","./wrap.json","./manifest.webmanifest","./game-180.png","./game-192.png","./icon-180.png","./icon-192.png"];
+const V="camper-my8jgr9z",F=["./","./robo/","./fight/","./app.bin","./robo.bin","./fight.bin","./wrap.json","./manifest.webmanifest","./game-180.png","./game-192.png","./icon-180.png","./icon-192.png"];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('camper-')&&n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;e.respondWith(fetch(r).catch(()=>caches.open(V).then(c=>c.match(r,{ignoreSearch:true})).then(q=>q||Response.error())))});
